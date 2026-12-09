@@ -1,1 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Site</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f4f4f9;
+            color: #222;
+            text-align: center;
+        }
+        h1 {
+            font-size: clamp(4rem, 12vw, 12rem);
+            font-weight: 900;
+            letter-spacing: 0.05em;
+            margin: 0;
+            line-height: 1;
+            cursor: pointer; /* Shows a pointer hand on hover */
+            user-select: none; /* Prevents highlighting text on rapid clicks */
+            transition: color 0.2s ease; /* Smooth color transition */
+        }
+    </style>
+</head>
+<body>
+    <h1 id="title">TEST SITE</h1>
 
+    <script>
+        const title = document.getElementById('title');
+        const colors = ['#e63946', '#2a9d8f', '#e9c46a', '#f4a261', '#3a86ff', '#8338ec', '#222222'];
+        let currentIndex = 0;
+
+        title.addEventListener('click', () => {
+            title.style.color = colors[currentIndex];
+            currentIndex = (currentIndex + 1) % colors.length;
+        });
+    </script>
+</body>
+</html>
